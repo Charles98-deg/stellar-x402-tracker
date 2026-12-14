@@ -28,3 +28,38 @@ SDF's documentation says its hosted Horizon is nearing end of life in favour of 
 ([compare data products](https://developers.stellar.org/docs/data/index#compare-data-products),
 read 14 Dec 2026). The Horizon address can be changed with `HORIZON_PUBNET_URL` and
 `HORIZON_TESTNET_URL`.
+
+## How a transaction is judged
+
+`src/decode/decodeTransaction.ts` takes one Horizon record and returns a payment, a failed
+settlement, or "other" with a reason.
+
+1. Horizon's fee account or source account must be in the facilitator registry, and the envelope
+   itself must name the same accounts.
+2. The envelope must hold exactly one contract call named `transfer` with two addresses and a
+   positive `i128` amount.
+3. The token is called USDC only when the contract is Circle's USDC contract for that network.
+   Other tokens are kept as `UNKNOWN`, with no decimals claimed.
+4. The payer must not be a facilitator account, or the account that sends or pays for the
+   transaction: in x402 the payer only signs an authorisation. This drops a facilitator moving its
+   own funds.
+5. Muxed addresses (M and W) are kept as shown, and grouped under the G or C address behind them.
+   Only the payee may be muxed.
+
+Rail402's `upto` settlements have a different shape and are counted as other activity for now.
+
+An account that sends a transfer of this shape through a listed facilitator account is counted even
+if it did not use x402; the ledger does not say which.
+
+## Saved mainnet page
+
+The newest 200 transactions of the Built on Stellar account, from 10 Dec 2026 21:26 UTC to
+14 Dec 2026 10:30 UTC, decode as:
+
+| Result | Count |
+|---|---|
+| Payments (all USDC) | 197 |
+| of which payer and payee are the same account | 177 |
+| Other (no facilitator account involved) | 3 |
+
+The 197 payments total 0.1831732 USDC. These are other people's payments, observed on the ledger.

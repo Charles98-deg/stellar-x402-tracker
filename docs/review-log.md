@@ -31,3 +31,10 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 ## 2026-12-14, P05
 
 Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (Sonnet) TypeScript reviewer. No blocking issues; no changes.
+
+## 2026-12-14, P06
+
+Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (Opus) TypeScript reviewer.
+
+- Fixed: a facilitator moving its own funds counted as a payment; Horizon's account fields were not checked against the envelope; unknown tokens claimed 7 decimals; a muxed payer was accepted; a missing record threw.
+- Deferred: Rail402 `upto` settlements are counted as other activity (documented in `method.md`).
