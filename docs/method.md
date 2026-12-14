@@ -63,3 +63,16 @@ The newest 200 transactions of the Built on Stellar account, from 10 Dec 2026 21
 | Other (no facilitator account involved) | 3 |
 
 The 197 payments total 0.1831732 USDC. These are other people's payments, observed on the ledger.
+
+## Totals
+
+- **Raw** counts every USDC payment. **Organic** is raw minus self-payments, where the payer and the
+  payee are the same account or contract. Organic does not mean proven to be a real sale: two
+  accounts owned by one person still count.
+- Transfers of other tokens are listed in `payments.json` but left out of every payment count and
+  total; `summary.json` reports how many as `unknownTokenPayments`. `failed` counts failed
+  settlements of any token, because a failed one moved nothing.
+- **Top payer share** is the fraction of payments made by the busiest payer.
+- `byDay` leaves out days with no payments, and `byFacilitator` lists only facilitators with at
+  least one payment or failure.
+- Days are UTC. Amounts are integer stroops (1 USDC = 10,000,000).

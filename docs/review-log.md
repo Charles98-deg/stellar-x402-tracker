@@ -52,3 +52,10 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 - Fixed: a failed folder swap could delete the old data; networks were swapped one by one; coverage did not record `--since`; a false page-cap warning; a payment could be credited to a facilitator before its start date.
 - Checked on the laptop: a bad Horizon address exits 1 and leaves the data unchanged.
 - Note: commit 8060acf carried only part of these fixes and failed the type check; the next commit completes them.
+
+## 2026-12-14 · P09 totals
+
+- Reviewer: fresh Claude (Sonnet). Gemini review skipped: GOOGLE_API_KEY not set.
+- Flagged: quiet days missing from `byDay`; `failed` includes any token while the docs said otherwise;
+  facilitators with nothing to show are absent; spread into `Math.max` could overflow on huge sets.
+- Changed: documented the first three (the website fills quiet days), replaced the spread.

@@ -1,6 +1,8 @@
 import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { NETWORKS } from "../config/networks.js";
+import { aggregate } from "../metrics/aggregate.js";
+import { withFlags } from "../metrics/flags.js";
 import type { NetworkResult } from "./indexer.js";
 
 export const SCHEMA_VERSION = 1;
@@ -8,8 +10,10 @@ export const SCHEMA_VERSION = 1;
 /** The JSON files of one network's folder, by file name. */
 function files(result: NetworkResult, generatedAt: string): Record<string, object> {
   const head = { schemaVersion: SCHEMA_VERSION, generatedAt, network: result.network };
+  const payments = result.payments.map(withFlags);
   return {
-    "payments.json": { ...head, payments: result.payments },
+    "payments.json": { ...head, payments },
+    "summary.json": { ...head, ...aggregate(payments, result.failed) },
     "failed.json": { ...head, failed: result.failed },
     "coverage.json": { ...head, ...result.coverage },
   };
