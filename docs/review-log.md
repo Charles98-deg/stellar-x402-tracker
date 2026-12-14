@@ -13,3 +13,10 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 ## 2026-12-14, P02
 
 Gemini review skipped: `GOOGLE_API_KEY` is not set. The change is one CI workflow file.
+
+## 2026-12-14, P03
+
+Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (Sonnet) TypeScript reviewer.
+
+- Fixed: an empty registry was accepted; Horizon overrides and evidence links were not parsed; a future `verifiedOn` was accepted; retired facilitators would have lost their history; tests pinned values that change after the testnet reset; README wording about Rail402 accounts.
+- Open: nothing.

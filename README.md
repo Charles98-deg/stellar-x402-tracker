@@ -46,7 +46,14 @@ TODO. None yet.
 
 ## Facilitators tracked
 
-TODO
+| Facilitator | Network | Accounts | Evidence | Verified on |
+|---|---|---|---|---|
+| Built on Stellar (OpenZeppelin Channels) | mainnet | `GA5SXMFJTUPTZRIEKM6XZLCYOZRMUEE6KGAHL3GXDBG64DYOUIWYIF3M` | [stellar/x402-stellar #17](https://github.com/stellar/x402-stellar/issues/17) | 14 Dec 2026 |
+| Coinbase x402.org | testnet | `GC5OLUZ4WANPN6VT7YGTK2SRMZG762KOVKJXHWIO4K57UBASO2FMNRET`, `GC6CSXBV4C6RL3HEDTW57KXYXSSXKAWKGYDEOSATXM3XNKXSR2VRYN3K` | [/supported](https://www.x402.org/facilitator/supported) | 14 Dec 2026 |
+| Rail402 | testnet | 26 accounts, listed in the registry file | [/supported](https://testnet.rail402.dev/supported) | 14 Dec 2026 |
+
+The full list is in [src/registry/facilitators.json](src/registry/facilitators.json). Stellar testnet is
+reset on 16 Dec 2026, so the testnet entries will be checked again after it.
 
 ## What's real, what's mocked, what's unfinished
 

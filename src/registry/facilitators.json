@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "facilitators": [
+    {
+      "id": "built-on-stellar",
+      "name": "Built on Stellar (OpenZeppelin Channels)",
+      "url": "https://channels.openzeppelin.com/x402",
+      "network": "stellar:pubnet",
+      "anchors": [
+        {
+          "account": "GA5SXMFJTUPTZRIEKM6XZLCYOZRMUEE6KGAHL3GXDBG64DYOUIWYIF3M",
+          "role": "fee",
+          "evidence": "https://github.com/stellar/x402-stellar/issues/17",
+          "verifiedOn": "2026-12-14"
+        }
+      ],
+      "startDate": "2026-03-01",
+      "active": true
+    },
+    {
+      "id": "coinbase-x402-org",
+      "name": "Coinbase x402.org facilitator",
+      "url": "https://www.x402.org/facilitator",
+      "network": "stellar:testnet",
+      "anchors": [
+        {
+          "account": "GC5OLUZ4WANPN6VT7YGTK2SRMZG762KOVKJXHWIO4K57UBASO2FMNRET",
+          "role": "fee",
+          "evidence": "https://www.x402.org/facilitator/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GC6CSXBV4C6RL3HEDTW57KXYXSSXKAWKGYDEOSATXM3XNKXSR2VRYN3K",
+          "role": "source",
+          "evidence": "https://www.x402.org/facilitator/supported",
+          "verifiedOn": "2026-12-14"
+        }
+      ],
+      "startDate": "2026-12-07",
+      "active": true
+    },
+    {
+      "id": "rail402-testnet",
+      "name": "Rail402 (testnet)",
+      "url": "https://testnet.rail402.dev",
+      "network": "stellar:testnet",
+      "anchors": [
+        {
+          "account": "GDSB5RG7NZVRJMS7KWTPUWTXNVX7W4X5HMALNGASBCPWAUKHN3IESI24",
+          "role": "fee",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GABX5XKY4THERERQLOMQDN7YFTAYG5I7B3ER6WB5XZOCRPG3MUCQJH6E",
+          "role": "source",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GDG3SVIBAKMDP26LJEMTB2BOHBO2WDZTH4J3LBDMFEQQTJGVOPJM6AZW",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GDJISF5XEQKGVCM7QA2GFZTYSRJWAM6PIYRFJL7UDM6EHOS64QXPXTSJ",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GD7NOYDJVXTD3YYBI6WC2NZ34HS62GYYVBKMRHRPWV6A2XSYTWGBSRMM",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GADHCQIRV3X36NBZYZNKPJPWMOEFDTMRSSZ7W6TVYHFJCOCM7IN7RCJA",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GDYPFH3O2GEUN2DK243D4JGA3X4NO2F42RVJR32H45VJV3I6QY3VW2IQ",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GCR2XWOHC7JOJ6VQTST42GGVMFKH3Y74MYFKUSGO3OT3GKGYL4VHOZXC",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GBR6HVVW5FYBAJAMOM7DKOWT33BCGPZJFEIL6DM2SA2A36WYCTCQBPBS",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GC542Q4V3PWV2UGLW7JNZTKRRSBKCGG6LRX3VGKHXSRYUT3EY5QI6HL5",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GDUPKBBYD3RC3Z4OV5JUMDJK3TUW3VCB7WJ7R7WQPQBV3XOF2LT67K6U",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GBN6JD47HWWHLAVP3GQMDZEKEWMUUC6MZU5R25P4CLXTBMBGWHJ36ZKE",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GBDC7DKSDCTGQVP7D54WOPHB5KYQ3T366QQF5UKEHGMVO7VAWLEJNTQB",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GDS7PQX5TFRXV4XEXXST65RCREXJBXWKTAOTE6SERNTGYHVEAG4WWY6Y",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GD6HPZE6YMM3DBSMPBAHQESXB6NUVLQD3TSXUXKZFIWJ5LQPBWF6A2TC",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GDWCVTHADFB6P3MWEVWVZX4GRGTESWZXLWMFVG6IVSLEY77HFNE4RKGP",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GBXROJWB3LN62Z3O55C36JMGC4ZN2DG5YLRPO67OOCQAFW4V6IXLRK2S",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GDYJILKBZT3SEGECQRMKPWBEFJLLZRZMXL6U23BHVWGC5HTNNFNEJFCM",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GBGO7DLKPKFI2GDSKZNRLHPWI4WXIJLE46JVMS2FRMZNRMTEQUCBEYJJ",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GAR5CLAJQT3FQ2MOVUY45N2GL2I2SFIOLQSFBF3Y5XW7OIFNDYUT4JIA",
+          "role": "source",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GBPVDJYRKMY3MNKK2DLY5H6RQTFRLTUH5AEOVTECRXV7NJRSDE67KDUP",
+          "role": "source",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GDMDHIBZMRK23MBRYKXMGSOCSKR2FS4Y5HUVAVXLEYZ6LYMMNFRIL3BQ",
+          "role": "source",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GC7GHVTABNEVPRJQTJEYM5CHGN2PAWJRK4UC63DR54IL2442S773A4AW",
+          "role": "source",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GC5A6STFI77COTMZJ2WGAVJYRRVTW6MAV5BG6N7FWSQOG5ALXTAYP6S6",
+          "role": "source",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GBBVPTUI45YRMXPXPIJMX4LFD3RA562255AUZ2DUPO67VNCCUPF2JSIT",
+          "role": "source",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        },
+        {
+          "account": "GDFICVPV4RQXZHGUR7NEVJHDOIUMSH5J7OAGBSHFKYO2B7IFR2MV5NBN",
+          "role": "signer",
+          "evidence": "https://testnet.rail402.dev/supported",
+          "verifiedOn": "2026-12-14"
+        }
+      ],
+      "startDate": "2026-12-07",
+      "active": true
+    }
+  ]
+}
