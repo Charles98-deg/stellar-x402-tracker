@@ -38,3 +38,9 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 
 - Fixed: a facilitator moving its own funds counted as a payment; Horizon's account fields were not checked against the envelope; unknown tokens claimed 7 decimals; a muxed payer was accepted; a missing record threw.
 - Deferred: Rail402 `upto` settlements are counted as other activity (documented in `method.md`).
+
+## 2026-12-14, P07
+
+Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (Sonnet) TypeScript reviewer.
+
+- Fixed: a page without a next link ended paging as if history were complete; parallel calls ignored the rate limit; a repeating next link looped for ever; a trailing slash in the base URL; unread error bodies.
