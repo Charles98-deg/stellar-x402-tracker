@@ -23,7 +23,8 @@
     "lint": "eslint . && prettier --check .",
     "typecheck": "tsc -p tsconfig.json",
     "format": "prettier --write .",
-    "check": "npm run lint && npm run typecheck && npm run test"
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "fixtures": "tsx scripts/fetch-fixtures.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.4.0"

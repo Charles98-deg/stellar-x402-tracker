@@ -20,3 +20,10 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 
 - Fixed: an empty registry was accepted; Horizon overrides and evidence links were not parsed; a future `verifiedOn` was accepted; retired facilitators would have lost their history; tests pinned values that change after the testnet reset; README wording about Rail402 accounts.
 - Open: nothing.
+
+## 2026-12-14, P04
+
+Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (Sonnet) TypeScript reviewer.
+
+- Fixed: re-running the fixture script after the testnet reset could overwrite files half-way or replace the pre-reset page.
+- Noted: the fixtures contain spam memos with links; the site must never turn memos into links.
