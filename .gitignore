@@ -5,5 +5,7 @@ node_modules/
 dist/
 coverage/
 data/tmp/
+data/.tmp-*/
+data/stellar-*/
 *.log
 .DS_Store
