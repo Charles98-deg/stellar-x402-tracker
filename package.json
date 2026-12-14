@@ -1,21 +1,42 @@
 {
   "name": "stellar-x402-tracker",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A public tracker of x402 agent payments on Stellar.",
   "private": true,
   "type": "module",
   "license": "MIT",
+  "author": "charles98-deg",
   "engines": {
     "node": ">=22.12"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "dev": "vite web",
+    "index": "tsx src/cli/index.ts",
+    "snapshot": "tsx src/cli/snapshot.ts",
+    "build:site": "vite build web --base ./ --outDir ../dist --emptyOutDir",
+    "demo": "tsx src/cli/demo.ts",
+    "verify": "tsx src/cli/verify.ts",
+    "registry:refresh": "tsx src/cli/registry-refresh.ts",
+    "demo:seller": "tsx --env-file-if-exists=.env demo/seller-server.ts",
+    "demo:pay": "tsx --env-file-if-exists=.env demo/buyer.ts",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "tsc -p tsconfig.json",
+    "format": "prettier --write .",
+    "check": "npm run lint && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "typescript": "^6.0.0",
-    "vitest": "^3.0.0"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
   }
 }

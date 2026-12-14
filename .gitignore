@@ -1,15 +1,9 @@
-# Secrets: never commit these
+node_modules/
 .env
 .env.*
 !.env.example
-
-# Dependencies and build output
-node_modules/
 dist/
 coverage/
-
-# Editor and system files
-.DS_Store
-.vscode/
-.idea/
+data/tmp/
 *.log
+.DS_Store

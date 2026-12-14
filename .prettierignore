@@ -1,0 +1,7 @@
+# Markdown is written by hand; data and fixtures are kept byte-for-byte.
+*.md
+templates/
+data/
+dist/
+coverage/
+test/fixtures/
