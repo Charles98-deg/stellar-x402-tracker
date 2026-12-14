@@ -44,3 +44,11 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (Sonnet) TypeScript reviewer.
 
 - Fixed: a page without a next link ended paging as if history were complete; parallel calls ignored the rate limit; a repeating next link looped for ever; a trailing slash in the base URL; unread error bodies.
+
+## 2026-12-14, P08
+
+Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (Opus) TypeScript reviewer.
+
+- Fixed: a failed folder swap could delete the old data; networks were swapped one by one; coverage did not record `--since`; a false page-cap warning; a payment could be credited to a facilitator before its start date.
+- Checked on the laptop: a bad Horizon address exits 1 and leaves the data unchanged.
+- Note: commit 8060acf carried only part of these fixes and failed the type check; the next commit completes them.

@@ -83,7 +83,7 @@ export async function indexNetwork(options: IndexOptions): Promise<NetworkResult
   let oldestSeen: string | null = null;
   let newestSeen: string | null = null;
 
-  const keep = (decoded: Decoded | { kind: "other"; reason: "decode_error" }) => {
+  const keep = (decoded: Decoded | { kind: "other"; reason: "decode_error" | "before_start" }) => {
     if (decoded.kind === "payment") payments.push(decoded.payment);
     else if (decoded.kind === "other") other[decoded.reason] = (other[decoded.reason] ?? 0) + 1;
     else {
@@ -117,15 +117,14 @@ export async function indexNetwork(options: IndexOptions): Promise<NetworkResult
         seen.add(record.hash);
         if (oldestSeen === null || createdAt < oldestSeen) oldestSeen = createdAt;
         if (newestSeen === null || createdAt > newestSeen) newestSeen = createdAt;
-        keep(judge(record, network, anchors));
+        const verdict = judge(record, network, anchors);
+        // The fee account may belong to another facilitator than the account being walked.
+        const early =
+          verdict.kind !== "other" &&
+          Date.parse(createdAt) < cutoffFor(verdict.payment.facilitatorId);
+        keep(early ? { kind: "other", reason: "before_start" } : verdict);
       }
       if (reachedCutoff) break;
-      if (pages >= maxPages) {
-        warnings.push(
-          `${account}: stopped at the page cap (${maxPages}); older history is missing`,
-        );
-        break;
-      }
     }
     log(
       `indexed ${seen.size - before.seen} new tx from ${account.slice(0, 5)}…, ` +
@@ -151,6 +150,7 @@ export async function indexNetwork(options: IndexOptions): Promise<NetworkResult
       oldestSeen,
       newestSeen,
       startDate: startDates[0] ?? "",
+      since: since?.toISOString() ?? null,
       warnings,
     },
   };
