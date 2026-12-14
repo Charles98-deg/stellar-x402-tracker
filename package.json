@@ -21,7 +21,7 @@
     "demo:pay": "tsx --env-file-if-exists=.env demo/buyer.ts",
     "test": "vitest run",
     "lint": "eslint . && prettier --check .",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
     "format": "prettier --write .",
     "check": "npm run lint && npm run typecheck && npm run test",
     "fixtures": "tsx scripts/fetch-fixtures.ts"
@@ -31,6 +31,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@types/node": "^22.20.8",
     "@x402/stellar": "~2.34.0",
     "eslint": "^10.17.0",

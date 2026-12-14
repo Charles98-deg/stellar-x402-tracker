@@ -59,3 +59,13 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 - Flagged: quiet days missing from `byDay`; `failed` includes any token while the docs said otherwise;
   facilitators with nothing to show are absent; spread into `Math.max` could overflow on huge sets.
 - Changed: documented the first three (the website fills quiet days), replaced the spread.
+
+## 2026-12-14 · P13 dashboard
+
+- Reviewer: fresh Claude (Sonnet). Gemini review skipped: GOOGLE_API_KEY not set.
+- Flagged: two different payment counts with no explanation; headline without its scope; wrong explorer
+  link for muxed addresses; build copying whole data folders and succeeding without data; chart values
+  and colour hard to read; whole page announced to screen readers; footer promising a marking that does
+  not exist; chart ending at the last payment; unclear errors.
+- Changed: all of the above. Left: `style-src 'unsafe-inline'` (the dev server needs it); "Last paid"
+  includes self-payments, which is what it says. To do with the demo payments: mark our own.

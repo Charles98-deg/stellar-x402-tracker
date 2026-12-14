@@ -9,7 +9,6 @@ type NetworkConfig = {
   passphrase: string;
   /** Stellar Asset Contract of Circle's USDC on this network. */
   usdcContract: string;
-  explorerPath: "public" | "testnet";
   /** Folder name under data/. */
   dataDir: string;
 };
@@ -20,7 +19,6 @@ export const NETWORKS: Record<NetworkId, NetworkConfig> = {
     horizonEnv: "HORIZON_PUBNET_URL",
     passphrase: Networks.PUBLIC,
     usdcContract: "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
-    explorerPath: "public",
     dataDir: "stellar-pubnet",
   },
   "stellar:testnet": {
@@ -28,7 +26,6 @@ export const NETWORKS: Record<NetworkId, NetworkConfig> = {
     horizonEnv: "HORIZON_TESTNET_URL",
     passphrase: Networks.TESTNET,
     usdcContract: "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
-    explorerPath: "testnet",
     dataDir: "stellar-testnet",
   },
 };
@@ -48,10 +45,4 @@ export function horizonUrl(
   return override.replace(/\/+$/, "");
 }
 
-const EXPLORER = "https://stellar.expert/explorer";
-
-export const explorerTxUrl = (network: NetworkId, hash: string): string =>
-  `${EXPLORER}/${NETWORKS[network].explorerPath}/tx/${hash}`;
-
-export const explorerAccountUrl = (network: NetworkId, account: string): string =>
-  `${EXPLORER}/${NETWORKS[network].explorerPath}/account/${account}`;
+export { explorerAccountUrl, explorerTxUrl } from "./explorer.js";

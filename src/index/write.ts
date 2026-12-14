@@ -2,10 +2,27 @@ import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync }
 import { join } from "node:path";
 import { NETWORKS } from "../config/networks.js";
 import { aggregate } from "../metrics/aggregate.js";
-import { withFlags } from "../metrics/flags.js";
+import { withFlags, type FlaggedPayment } from "../metrics/flags.js";
 import type { NetworkResult } from "./indexer.js";
 
 export const SCHEMA_VERSION = 1;
+
+/** The newest USDC payments, so the front page need not load every payment. */
+const latest = (payments: FlaggedPayment[]) =>
+  payments
+    .filter((p) => p.token.symbol === "USDC")
+    .slice(0, 50)
+    .map((p) => ({
+      hash: p.hash,
+      createdAt: p.createdAt,
+      facilitatorId: p.facilitatorId,
+      payer: p.payer,
+      payTo: p.payTo,
+      payerBase: p.payerBase,
+      payToBase: p.payToBase,
+      amount: p.amount,
+      selfPayment: p.flags.selfPayment,
+    }));
 
 /** The JSON files of one network's folder, by file name. */
 function files(result: NetworkResult, generatedAt: string): Record<string, object> {
@@ -13,7 +30,7 @@ function files(result: NetworkResult, generatedAt: string): Record<string, objec
   const payments = result.payments.map(withFlags);
   return {
     "payments.json": { ...head, payments },
-    "summary.json": { ...head, ...aggregate(payments, result.failed) },
+    "summary.json": { ...head, ...aggregate(payments, result.failed), latest: latest(payments) },
     "failed.json": { ...head, failed: result.failed },
     "coverage.json": { ...head, ...result.coverage },
   };

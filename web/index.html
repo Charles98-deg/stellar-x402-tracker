@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stellar x402 Tracker</title>
+    <meta
+      name="description"
+      content="x402 payments on Stellar, with self-payments shown apart from the rest."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'"
+    />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="page">
+      <p class="name">Stellar x402 Tracker</p>
+      <nav aria-label="Network" class="networks">
+        <a href="?network=pubnet" data-network="pubnet">Mainnet</a>
+        <a href="?network=testnet" data-network="testnet">Testnet</a>
+      </nav>
+    </header>
+    <main class="page" id="app">
+      <p role="status">Loading payments…</p>
+    </main>
+    <footer class="page">
+      <p>
+        Read from the public Stellar ledger. Listed payments were seen on the ledger; most are other
+        people's.
+        <a href="https://github.com/charles98-deg/stellar-x402-tracker/blob/main/docs/method.md"
+          >How payments are counted</a
+        >.
+      </p>
+    </footer>
+    <noscript><p class="page">This page needs JavaScript to draw the data.</p></noscript>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
