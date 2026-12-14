@@ -27,3 +27,7 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 
 - Fixed: re-running the fixture script after the testnet reset could overwrite files half-way or replace the pre-reset page.
 - Noted: the fixtures contain spam memos with links; the site must never turn memos into links.
+
+## 2026-12-14, P05
+
+Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (Sonnet) TypeScript reviewer. No blocking issues; no changes.
