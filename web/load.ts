@@ -24,6 +24,8 @@ export type Coverage = {
   warnings: string[];
 };
 
+export type PaymentRow = Latest & { token: { symbol: string }; flags: { selfPayment: boolean } };
+
 export type Page = {
   summary: Summary & { generatedAt: string; latest: Latest[] };
   coverage: Coverage;
@@ -46,6 +48,12 @@ export async function readJson<T>(network: Network, file: string): Promise<T> {
     );
   }
   return body as T;
+}
+
+export async function loadPayments(network: Network): Promise<{ payments: PaymentRow[] }> {
+  const file = await readJson<{ payments?: PaymentRow[] }>(network, "payments.json");
+  if (!Array.isArray(file.payments)) throw new Error("The payments file is not readable.");
+  return { payments: file.payments };
 }
 
 export async function load(network: Network): Promise<Page> {

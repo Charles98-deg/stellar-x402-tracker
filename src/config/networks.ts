@@ -9,6 +9,8 @@ type NetworkConfig = {
   passphrase: string;
   /** Stellar Asset Contract of Circle's USDC on this network. */
   usdcContract: string;
+  /** Circle's classic account behind that contract. */
+  usdcIssuer: string;
   /** Folder name under data/. */
   dataDir: string;
 };
@@ -19,6 +21,7 @@ export const NETWORKS: Record<NetworkId, NetworkConfig> = {
     horizonEnv: "HORIZON_PUBNET_URL",
     passphrase: Networks.PUBLIC,
     usdcContract: "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+    usdcIssuer: "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
     dataDir: "stellar-pubnet",
   },
   "stellar:testnet": {
@@ -26,6 +29,7 @@ export const NETWORKS: Record<NetworkId, NetworkConfig> = {
     horizonEnv: "HORIZON_TESTNET_URL",
     passphrase: Networks.TESTNET,
     usdcContract: "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    usdcIssuer: "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
     dataDir: "stellar-testnet",
   },
 };

@@ -69,3 +69,17 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
   not exist; chart ending at the last payment; unclear errors.
 - Changed: all of the above. Left: `style-src 'unsafe-inline'` (the dev server needs it); "Last paid"
   includes self-payments, which is what it says. To do with the demo payments: mark our own.
+
+## 2026-12-15 · P15 verify command and seller lookup
+
+- Reviewer: fresh Claude (Sonnet), which also fuzzed the address reader against the SDK (about 7,400
+  one-character changes, no disagreement). Gemini review skipped: GOOGLE_API_KEY not set.
+- Flagged: a pasted secret key was sent to the server by the plain form and could stay in the address
+  bar; a MATCH for an unknown token the tracker does not count; the failed-settlement MATCH checked too
+  little; the mux id was not compared; thin tests; a raw 404 message.
+- Changed: the form now checks the text in the browser and only navigates for a valid public address,
+  the address bar is scrubbed first, padded or lower-case or mistyped keys are recognised; unknown
+  tokens give NOT COUNTED; failed settlements need Horizon to say failed too; the mux id is compared;
+  tests added for each mismatch path; a clear 404 message.
+- Left: the seller page drops the address when the network is switched (it is a one-click re-lookup);
+  totals and rows are read from two files of the same atomic update.

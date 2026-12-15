@@ -8,6 +8,8 @@ import { dailyChart } from "./chart.js";
 import { el, table } from "./dom.js";
 import { count, fillDays, share, shortAddress, usdc, when } from "./format.js";
 import { load, type Coverage, type Network, type Page } from "./load.js";
+import { lookupForm, networkParam, sellerPage, sellerUrl } from "./seller.js";
+import { parseAddress } from "./strkey.js";
 
 const CHART_DAYS = 90;
 const FIRST_ROWS = 20;
@@ -18,7 +20,11 @@ const facilitatorName = (id: string) => registry.facilitators.find((f) => f.id =
 const account = (network: Network, address: string, base = address) =>
   el(
     "a",
-    { href: explorerAccountUrl(network, base), class: "address", title: address },
+    {
+      href: explorerAccountUrl(network, base),
+      class: "address",
+      title: address,
+    },
     shortAddress(address),
   );
 
@@ -59,10 +65,22 @@ function split(summary: Summary): HTMLElement[] {
         { head: "Organic", cell: (r) => r.organic, className: "num" },
       ],
       [
-        { label: "Payments", raw: count(raw.count), organic: count(organic.count) },
+        {
+          label: "Payments",
+          raw: count(raw.count),
+          organic: count(organic.count),
+        },
         { label: "USDC", raw: usdc(raw.volume), organic: usdc(organic.volume) },
-        { label: "Paying accounts", raw: count(raw.payers), organic: count(organic.payers) },
-        { label: "Paid accounts", raw: count(raw.sellers), organic: count(organic.sellers) },
+        {
+          label: "Paying accounts",
+          raw: count(raw.payers),
+          organic: count(organic.payers),
+        },
+        {
+          label: "Paid accounts",
+          raw: count(raw.sellers),
+          organic: count(organic.sellers),
+        },
         {
           label: "Busiest payer's share",
           raw: share(summary.topPayerShare.raw, 1),
@@ -101,10 +119,30 @@ function sellers(network: Network, rows: AccountRow[]): HTMLElement[] {
     table(
       "Accounts that were paid, most organic payments first",
       [
-        { head: "Seller", cell: (r: AccountRow) => account(network, r.account) },
-        { head: "Organic", cell: (r) => count(r.organicCount), className: "num" },
+        {
+          head: "Seller",
+          cell: (r: AccountRow) =>
+            el(
+              "a",
+              {
+                href: sellerUrl(network, r.account),
+                class: "address",
+                title: r.account,
+              },
+              shortAddress(r.account),
+            ),
+        },
+        {
+          head: "Organic",
+          cell: (r) => count(r.organicCount),
+          className: "num",
+        },
         { head: "All", cell: (r) => count(r.count), className: "num wide" },
-        { head: "Organic USDC", cell: (r) => usdc(r.organicVolume), className: "num" },
+        {
+          head: "Organic USDC",
+          cell: (r) => usdc(r.organicVolume),
+          className: "num",
+        },
         { head: "Last paid", cell: (r) => when(r.lastSeen) },
       ],
       shown,
@@ -169,7 +207,11 @@ function latestPayments(network: Network, rows: Page["summary"]["latest"]): HTML
               : account(network, r.payTo, r.payToBase),
         },
         { head: "USDC", cell: (r) => usdc(r.amount), className: "num" },
-        { head: "Facilitator", cell: (r) => facilitatorName(r.facilitatorId), className: "wide" },
+        {
+          head: "Facilitator",
+          cell: (r) => facilitatorName(r.facilitatorId),
+          className: "wide",
+        },
       ],
       shown,
     ),
@@ -226,13 +268,22 @@ function render(network: Network, { summary, coverage }: Page): Node[] {
           cell: (r: Summary["byFacilitator"][number]) => facilitatorName(r.facilitatorId),
         },
         { head: "All", cell: (r) => count(r.raw.count), className: "num" },
-        { head: "Organic", cell: (r) => count(r.organic.count), className: "num" },
-        { head: "Organic USDC", cell: (r) => usdc(r.organic.volume), className: "num wide" },
+        {
+          head: "Organic",
+          cell: (r) => count(r.organic.count),
+          className: "num",
+        },
+        {
+          head: "Organic USDC",
+          cell: (r) => usdc(r.organic.volume),
+          className: "num wide",
+        },
         { head: "Failed", cell: (r) => count(r.failed), className: "num" },
       ],
       facilitatorRows(network, summary),
     ),
     el("h2", {}, "Sellers"),
+    lookupForm(network),
     ...sellers(network, summary.sellers),
     el("h2", {}, "Latest payments"),
     ...latestPayments(network, summary.latest),
@@ -242,14 +293,28 @@ function render(network: Network, { summary, coverage }: Page): Node[] {
 }
 
 async function start(): Promise<void> {
-  const chosen = new URLSearchParams(location.search).get("network");
-  const network: Network = chosen === "testnet" ? "stellar:testnet" : "stellar:pubnet";
+  const query = new URLSearchParams(location.search);
+  const network: Network =
+    query.get("network") === "testnet" ? "stellar:testnet" : "stellar:pubnet";
+  const address = query.get("address");
+  // Anything that is not a public address must not stay in the address bar or the history.
+  if (address !== null && !parseAddress(address.trim())) {
+    history.replaceState(null, "", `?network=${networkParam(network)}`);
+  }
   for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-network]")) {
     if (`stellar:${link.dataset["network"]}` === network) link.setAttribute("aria-current", "page");
   }
   const app = document.querySelector("#app")!;
   try {
-    app.replaceChildren(...render(network, await load(network)));
+    const page = await load(network);
+    const nodes =
+      address === null
+        ? render(network, page)
+        : [
+            el("p", {}, el("a", { href: `?network=${networkParam(network)}` }, "← All sellers")),
+            ...(await sellerPage(network, address, page.summary)),
+          ];
+    app.replaceChildren(...nodes);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     app.replaceChildren(el("h1", {}, "The data could not be loaded."), el("p", {}, reason));
