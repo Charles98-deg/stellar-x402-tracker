@@ -19,7 +19,7 @@
     "registry:refresh": "tsx src/cli/registry-refresh.ts",
     "demo:seller": "tsx --env-file-if-exists=.env demo/seller-server.ts",
     "demo:pay": "tsx --env-file-if-exists=.env demo/buyer.ts",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=30000",
     "lint": "eslint . && prettier --check .",
     "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
     "format": "prettier --write .",

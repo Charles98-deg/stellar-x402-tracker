@@ -148,3 +148,11 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 - Gemini review skipped: the free quota ran out (HTTP 429, RESOURCE_EXHAUSTED).
 - Changed: `data/v1/notice.json` is always published (`offlineSnapshotFrom: null` normally), ending a
   404 console error on every page load. Covered by a test and a live-site check.
+
+## 2026-12-16 · P18 README and AGENTS.md
+
+- Gemini review skipped: `agy` weekly quota used up. No second review.
+- Changed: README filled with current facts; AGENTS.md added. `npm run demo` run once to confirm it
+  indexes and serves.
+- Test time limit raised from 5 s to 30 s: file-writing tests timed out on a heavily loaded laptop.
+  No test or assertion changed.
