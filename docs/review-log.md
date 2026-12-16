@@ -125,3 +125,9 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 
 - Reviewer: Gemini (`agy`, gemini-4-hydrogen-medium). Flagged: nothing. Verdict: ship.
 - Changed: a test that the client gives up after 5 replies of HTTP 429; removed the empty `src/index.ts`.
+
+## 2026-12-16 · P17 coverage tool
+
+- Added `@vitest/coverage-v8` ^5.1.2 (dev only, matches the installed vitest) to measure line coverage.
+- Gemini (`agy`, low) on the dependency change: ship. Measured: `src/decode` and `src/metrics`
+  81 of 81 lines (100 %), branches 66 of 69.
