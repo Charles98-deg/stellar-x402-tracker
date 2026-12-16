@@ -50,8 +50,14 @@ export function feedEntries(dataDir: string, registryJson: string): Entry[] {
   return entries;
 }
 
-/** The notice file the offline demo leaves when it fell back to a saved snapshot. */
-export function noticeEntry(dataDir: string): Entry | undefined {
+/**
+ * The notice the page reads. The offline demo leaves one when it fell back to a saved snapshot;
+ * otherwise it says there is none, so a normal page load asks for no missing file.
+ */
+export function noticeEntry(dataDir: string): Entry {
   const file = join(dataDir, "notice.json");
-  return existsSync(file) ? { path: "notice.json", content: readFileSync(file) } : undefined;
+  const content = existsSync(file)
+    ? readFileSync(file)
+    : `${JSON.stringify({ schemaVersion: FEED_VERSION, offlineSnapshotFrom: null })}\n`;
+  return { path: "notice.json", content };
 }

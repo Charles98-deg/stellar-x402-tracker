@@ -142,3 +142,9 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 - Reviewer: Gemini (`agy`, medium). Flagged: nothing. Verdict: ship.
 - Changed: added `.github/workflows/refresh.yml`; a testnet account that returns 404 (reset) now gives
   a coverage warning instead of failing the run; docs updated.
+
+## 2026-12-16 · P14 notice file on every build
+
+- Gemini review skipped: the free quota ran out (HTTP 429, RESOURCE_EXHAUSTED).
+- Changed: `data/v1/notice.json` is always published (`offlineSnapshotFrom: null` normally), ending a
+  404 console error on every page load. Covered by a test and a live-site check.

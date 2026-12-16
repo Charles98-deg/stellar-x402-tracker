@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { decodeTransaction, type Payment } from "../src/decode/decodeTransaction.js";
 import { indexOrFallback, restoreSnapshot, takeSnapshot } from "../src/demo/snapshot.js";
 import { HorizonError } from "../src/horizon/client.js";
-import { feedEntries } from "../src/export/feed.js";
+import { feedEntries, noticeEntry } from "../src/export/feed.js";
 import {
   validateCoverage,
   validateIndex,
@@ -114,6 +114,16 @@ describe("the feed documentation matches the real output", () => {
     const unflagged = result("stellar:pubnet").payments[0]!;
     expect(validatePayment(unflagged)).toContain("payment.flags is missing or has the wrong type");
     expect(validatePayment(withFlags(unflagged))).toEqual([]);
+  });
+
+  it("always publishes a notice file, so a normal page load has no missing request", () => {
+    expect(JSON.parse(noticeEntry(dir).content.toString())).toEqual({
+      schemaVersion: 1,
+      offlineSnapshotFrom: null,
+    });
+    writeFileSync(join(dir, "notice.json"), '{"offlineSnapshotFrom":"2026-12-14T18:00:00.000Z"}');
+    expect(noticeEntry(dir).content.toString()).toContain("2026-12-14");
+    rmSync(join(dir, "notice.json"));
   });
 
   it("only publishes the named files, and fails when one is missing", () => {

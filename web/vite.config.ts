@@ -10,8 +10,7 @@ const REGISTRY = fileURLToPath(new URL("../src/registry/facilitators.json", impo
 /** The public feed, as `data/v1/...` paths. Only these files are served or published. */
 function feed() {
   const entries = feedEntries(DATA, readFileSync(REGISTRY, "utf8"));
-  const notice = noticeEntry(DATA);
-  return notice ? [...entries, notice] : entries;
+  return [...entries, noticeEntry(DATA)];
 }
 
 /** Serves the feed at ./data/v1/ in development, and writes it into the built site. */

@@ -221,9 +221,9 @@ is missing. `payments` here includes other tokens; the summary does not.
 
 ## Offline demo builds
 
-A build made by `npm run demo` after Horizon could not be reached also contains `data/v1/notice.json`
-(`{ "schemaVersion": 1, "offlineSnapshotFrom": "<time>" }`) and shows a banner. A normal build does not
-have this file. It is removed once a run has rewritten every network.
+`data/v1/notice.json` is `{ "schemaVersion": 1, "offlineSnapshotFrom": null }`. Only a build made by
+`npm run demo` after Horizon could not be reached has a time there instead, and then the page shows a
+banner.
 
 ## Reusing it
 
