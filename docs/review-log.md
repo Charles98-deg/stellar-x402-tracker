@@ -110,3 +110,13 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 - Changed: the notice is removed only after every network has been written (it was also removed before a
   write that could still fail), and it now carries `schemaVersion`. Re-check verdict: ship.
 - Left: the missing file-level validators, as noted on 2026-12-15.
+
+## 2026-12-16 · P17 registry refresh
+
+- Reviewer: Gemini (`agy`, gemini-4-hydrogen-medium).
+- Flagged: signers of both Stellar networks were merged; a 200 reply with no signer list read as every
+  account removed; redirects were followed away from https; remote strings were printed unchecked and
+  the response size is not capped.
+- Changed: signers filtered by network; a missing list is "could not check"; redirects refused; only
+  address-shaped strings kept. Re-check verdict: ship.
+- Left: no response size cap (10 s timeout, three known hosts).
