@@ -2,9 +2,11 @@
 
 A public tracker of x402 agent payments settled on Stellar.
 
-> **Status: skeleton.** No tracker features exist yet. Built for Stellar Hacks: Full Orbit
-> (December 2026). The first commit, made at 09:05 UTC on 14 Dec 2026, before the
-> 16:00 UTC start, holds only project setup files. All tracker code comes after the start.
+> **Status: in progress.** Built for Stellar Hacks: Full Orbit (December 2026); this README is still
+> being written.
+
+The first commit (14 Dec 2026, 09:05 UTC, 10:05 in Lagos) was made before the 16:00 UTC start. It is
+empty project setup and holds no tracker code.
 
 **Live:** TODO · **Feed:** TODO
 

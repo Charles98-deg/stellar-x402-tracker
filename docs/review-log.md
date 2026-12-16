@@ -131,3 +131,8 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 - Added `@vitest/coverage-v8` ^5.1.2 (dev only, matches the installed vitest) to measure line coverage.
 - Gemini (`agy`, low) on the dependency change: ship. Measured: `src/decode` and `src/metrics`
   81 of 81 lines (100 %), branches 66 of 69.
+
+## 2026-12-16 · README: first-commit disclosure
+
+- Gemini (`agy`, low) checked the wording against what the commit holds. Verdict: ship.
+- Changed: the existing disclosure has its own paragraph; the out-of-date "no features yet" status is gone.
