@@ -70,6 +70,14 @@ describe("Horizon client", () => {
     expect(h.sleeps).toEqual([wait]);
   });
 
+  it("gives up on a storm of 429s instead of asking forever", async () => {
+    const limited = { status: 429, headers: { "Retry-After": "600" } };
+    const h = harness(Array.from({ length: 5 }, () => limited));
+    await expect(h.client.getJson("/x")).rejects.toThrow("gave up after 5 tries: HTTP 429");
+    expect(h.urls).toHaveLength(5);
+    expect(h.sleeps).toEqual([60_000, 60_000, 60_000, 60_000]);
+  });
+
   it.each([400, 404, 410])("does not retry HTTP %i", async (status) => {
     const h = harness([{ status }]);
     await expect(h.client.getJson("/x")).rejects.toThrow(`HTTP ${status} for ${BASE}/x`);

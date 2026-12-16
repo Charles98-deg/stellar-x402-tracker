@@ -120,3 +120,8 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 - Changed: signers filtered by network; a missing list is "could not check"; redirects refused; only
   address-shaped strings kept. Re-check verdict: ship.
 - Left: no response size cap (10 s timeout, three known hosts).
+
+## 2026-12-16 · P17 hardening: 429 storm test, placeholder removed
+
+- Reviewer: Gemini (`agy`, gemini-4-hydrogen-medium). Flagged: nothing. Verdict: ship.
+- Changed: a test that the client gives up after 5 replies of HTTP 429; removed the empty `src/index.ts`.
