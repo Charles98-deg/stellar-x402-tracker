@@ -83,3 +83,30 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
   tests added for each mismatch path; a clear 404 message.
 - Left: the seller page drops the address when the network is switched (it is a one-click re-lookup);
   totals and rows are read from two files of the same atomic update.
+
+## 2026-12-15 · P16 open feed, x402scan page, snapshot and demo fallback
+
+- Reviewer: fresh Claude (Sonnet). Gemini review skipped: GOOGLE_API_KEY not set.
+- Flagged: a stale "offline snapshot" banner could sit over live data; the demo treated every failure as a
+  Horizon outage; docs/feed.md promised an hourly refresh that does not exist and left out
+  `failed.json`, `facilitators.json` and the notice file; `npm run snapshot` could overwrite the full
+  snapshot with a partial or restored one, and a restore could be half-done; validators too loose; an
+  undated claim about x402scan's `Network` enum.
+- Changed: every real index write removes the notice; the demo falls back only on Horizon errors
+  (tested); snapshot refuses `--since` and restored data, copies beside the old one then swaps, and a
+  restore checks everything first and writes the notice first; docs corrected and extended; validators
+  now check lengths, leading zeros, dates, token fields and `latest` rows; the x402scan claim is dated
+  and flagged as to be checked; entry text made single-line.
+- Left: the dev server re-reads the feed per request (fine for a local server); `payments.json` and
+  `failed.json` have no file-level validators beyond the payment rows.
+
+## 2026-12-16 · P16 second review before commit
+
+- Reviewer: Gemini (`agy`, gemini-4-hydrogen-high; fix re-check on medium). Data files were not sent.
+- Flagged: missing `snapshot` and `demo` npm scripts; a likely strict-mode type error in `feed.ts`;
+  no `schemaVersion` on `facilitators.json` and `notice.json`; no file-level validators for `failed.json`
+  and the `payments.json` envelope; a one-network index run removed the offline notice.
+- Rejected: both scripts already exist; typecheck passes; `facilitators.json` has `schemaVersion`.
+- Changed: the notice is removed only after every network has been written (it was also removed before a
+  write that could still fail), and it now carries `schemaVersion`. Re-check verdict: ship.
+- Left: the missing file-level validators, as noted on 2026-12-15.

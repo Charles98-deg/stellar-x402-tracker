@@ -34,7 +34,7 @@ export type Page = {
 const SUPPORTED_SCHEMA = 1;
 
 export async function readJson<T>(network: Network, file: string): Promise<T> {
-  const path = `./data/${network.replace(":", "-")}/${file}`;
+  const path = `./data/v1/${network.replace("stellar:", "")}/${file}`;
   const response = await fetch(path, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`No data file at ${path}. Please try again later.`);
@@ -54,6 +54,18 @@ export async function loadPayments(network: Network): Promise<{ payments: Paymen
   const file = await readJson<{ payments?: PaymentRow[] }>(network, "payments.json");
   if (!Array.isArray(file.payments)) throw new Error("The payments file is not readable.");
   return { payments: file.payments };
+}
+
+/** Set only when the demo fell back to a saved snapshot: when that snapshot was made. */
+export async function loadNotice(): Promise<string | undefined> {
+  try {
+    const response = await fetch("./data/v1/notice.json", { cache: "no-cache" });
+    if (!response.ok) return undefined;
+    const body = (await response.json()) as { offlineSnapshotFrom?: unknown };
+    return typeof body.offlineSnapshotFrom === "string" ? body.offlineSnapshotFrom : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export async function load(network: Network): Promise<Page> {

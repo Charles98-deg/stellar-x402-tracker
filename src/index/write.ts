@@ -74,4 +74,9 @@ export function writeResults(
     throw error;
   }
   rmSync(temp, { recursive: true, force: true });
+  // The "offline snapshot" notice goes only once every network has fresh data in place.
+  const fresh = new Set<string>(results.map((r) => r.network));
+  if (Object.keys(NETWORKS).every((network) => fresh.has(network))) {
+    rmSync(join(dataDir, "notice.json"), { force: true });
+  }
 }

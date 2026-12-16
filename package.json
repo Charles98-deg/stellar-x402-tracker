@@ -24,7 +24,8 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
     "format": "prettier --write .",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "fixtures": "tsx scripts/fetch-fixtures.ts"
+    "fixtures": "tsx scripts/fetch-fixtures.ts",
+    "export:x402scan": "tsx src/cli/x402scan.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.4.0"

@@ -1,36 +1,43 @@
-import { cpSync, createReadStream, existsSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
+import { feedEntries, noticeEntry } from "../src/export/feed.js";
 
 const DATA = fileURLToPath(new URL("../data/", import.meta.url));
-const FOLDERS = ["stellar-pubnet", "stellar-testnet"];
-const FILES = ["summary.json", "coverage.json", "payments.json", "failed.json"];
-// Only these files are ever served or published, whatever else lies in data/.
-const PUBLISHED = new Set(FOLDERS.flatMap((folder) => FILES.map((file) => `${folder}/${file}`)));
+const REGISTRY = fileURLToPath(new URL("../src/registry/facilitators.json", import.meta.url));
 
-/** Serves the indexer's output at ./data/ in development, and copies it into the built site. */
+/** The public feed, as `data/v1/...` paths. Only these files are served or published. */
+function feed() {
+  const entries = feedEntries(DATA, readFileSync(REGISTRY, "utf8"));
+  const notice = noticeEntry(DATA);
+  return notice ? [...entries, notice] : entries;
+}
+
+/** Serves the feed at ./data/v1/ in development, and writes it into the built site. */
 function trackerData(): Plugin {
   return {
     name: "tracker-data",
     configureServer(server) {
-      server.middlewares.use("/data", (request, response, next) => {
-        const file = (request.url ?? "").split("?")[0]!.slice(1);
-        if (!PUBLISHED.has(file)) return next();
-        const notFound = () => {
-          response.statusCode = 404;
-          response.end();
-        };
-        if (!existsSync(`${DATA}${file}`)) return notFound();
+      server.middlewares.use("/data/v1", (request, response, next) => {
+        const path = (request.url ?? "").split("?")[0]!.slice(1);
+        let found;
+        try {
+          found = feed().find((entry) => entry.path === path);
+        } catch (error) {
+          console.error(`data/v1 feed: ${error instanceof Error ? error.message : String(error)}`);
+          found = undefined;
+        }
+        if (!found) return next();
         response.setHeader("Content-Type", "application/json");
-        createReadStream(`${DATA}${file}`).on("error", notFound).pipe(response);
+        response.end(found.content);
       });
     },
     writeBundle(output) {
-      for (const file of PUBLISHED) {
-        if (!existsSync(`${DATA}${file}`)) {
-          this.error(`data/${file} is missing. Run "npm run index" first.`);
-        }
-        cpSync(`${DATA}${file}`, `${output.dir}/data/${file}`);
+      for (const entry of feed()) {
+        const target = `${output.dir}/data/v1/${entry.path}`;
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, entry.content);
       }
     },
   };

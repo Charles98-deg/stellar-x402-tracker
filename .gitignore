@@ -9,3 +9,4 @@ data/.tmp-*/
 data/stellar-*/
 *.log
 .DS_Store
+data/notice.json

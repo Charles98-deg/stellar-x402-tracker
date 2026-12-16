@@ -214,3 +214,10 @@ footer {
 .lookup .more {
   margin-top: 0;
 }
+.banner {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--ink);
+  border-left-width: 6px;
+  background: #fff;
+}
