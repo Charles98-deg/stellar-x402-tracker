@@ -28,9 +28,11 @@ curl -s <site>/data/v1/pubnet/summary.json | jq '.raw, .organic, .self'
 
 ## How often it updates
 
-The feed is rebuilt when someone runs `npm run index` and publishes the site; nothing refreshes it
-on its own yet. Always read `generatedAt` in a file to see how fresh it is. The indexer replaces
-the data folders whole, so a published copy never mixes two runs.
+A scheduled GitHub Actions job rebuilds the published feed every hour (at 17 minutes past; GitHub may
+start it late). If a run fails, the previous version stays up. Always read `generatedAt` in a file to
+see how fresh it is. The indexer replaces the data folders whole, so a published copy never mixes two
+runs. If a testnet account is missing (testnet is wiped from time to time), `coverage.json` says so in
+`warnings` and the other accounts are still indexed.
 
 ## Units and conventions
 

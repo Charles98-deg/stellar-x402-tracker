@@ -136,3 +136,9 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
 
 - Gemini (`agy`, low) checked the wording against what the commit holds. Verdict: ship.
 - Changed: the existing disclosure has its own paragraph; the out-of-date "no features yet" status is gone.
+
+## 2026-12-16 · P14 hourly refresh and Pages
+
+- Reviewer: Gemini (`agy`, medium). Flagged: nothing. Verdict: ship.
+- Changed: added `.github/workflows/refresh.yml`; a testnet account that returns 404 (reset) now gives
+  a coverage warning instead of failing the run; docs updated.

@@ -2,7 +2,7 @@ import { mkdtempSync, readdirSync, readFileSync, renameSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { HorizonClient } from "../src/horizon/client.js";
+import { HorizonError, type HorizonClient } from "../src/horizon/client.js";
 import type { HorizonTransaction } from "../src/horizon/types.js";
 import { indexNetwork, parseSince } from "../src/index/indexer.js";
 import { runIndex } from "../src/index/run.js";
@@ -63,7 +63,50 @@ const broken: HorizonClient = {
 
 const options = { network: "stellar:pubnet", registry, maxPages: 10 } as const;
 
+/** Answers "no such account" for every account, as Horizon does after a testnet wipe. */
+const missing = (status: number): HorizonClient => ({
+  getJson: () => Promise.reject(new Error("not used")),
+  // eslint-disable-next-line require-yield
+  async *transactions() {
+    await Promise.resolve();
+    throw new HorizonError(`HTTP ${status}`, status);
+  },
+});
+
 describe("indexNetwork", () => {
+  it("records a warning, not a failure, for a testnet account wiped by a reset", async () => {
+    const onTestnet = parseRegistry({
+      ...registry,
+      facilitators: registry.facilitators.map((f) => ({ ...f, network: "stellar:testnet" })),
+    });
+    const result = await indexNetwork({
+      network: "stellar:testnet",
+      registry: onTestnet,
+      maxPages: 10,
+      client: missing(404),
+    });
+    expect(result.payments).toEqual([]);
+    expect(result.coverage.warnings).toEqual([
+      expect.stringContaining("not found on testnet"),
+      expect.stringContaining("not found on testnet"),
+    ]);
+  });
+
+  it("still fails on a missing mainnet account, or any other testnet error", async () => {
+    await expect(indexNetwork({ ...options, client: missing(404) })).rejects.toThrow("HTTP 404");
+    await expect(
+      indexNetwork({
+        ...options,
+        network: "stellar:testnet",
+        client: missing(500),
+        registry: parseRegistry({
+          ...registry,
+          facilitators: registry.facilitators.map((f) => ({ ...f, network: "stellar:testnet" })),
+        }),
+      }),
+    ).rejects.toThrow("HTTP 500");
+  });
+
   it("counts each transaction once and sorts newest first", async () => {
     const a = tx("a", "2026-12-10");
     const b = tx("b", "2026-12-11");

@@ -1,6 +1,6 @@
 import type { NetworkId } from "../config/networks.js";
 import { decodeTransaction, type Decoded, type Payment } from "../decode/decodeTransaction.js";
-import type { HorizonClient } from "../horizon/client.js";
+import { HorizonError, type HorizonClient } from "../horizon/client.js";
 import type { HorizonTransaction } from "../horizon/types.js";
 import { anchorsFor, type Registry } from "../registry/schema.js";
 
@@ -96,35 +96,46 @@ export async function indexNetwork(options: IndexOptions): Promise<NetworkResult
     const cutoff = cutoffFor(facilitatorId);
     const before = { seen: seen.size, payments: payments.length };
     let pages = 0;
-    for await (const records of client.transactions(account)) {
-      // Warn only once there is proof of more history than the cap allows.
-      if (pages === maxPages) {
-        warnings.push(
-          `${account}: stopped at the page cap (${maxPages}); older history is missing`,
-        );
-        break;
-      }
-      pages++;
-      pagesFetched++;
-      let reachedCutoff = false;
-      for (const record of records) {
-        const createdAt = record.created_at;
-        if (Date.parse(createdAt) < cutoff) {
-          reachedCutoff = true;
-          continue;
+    try {
+      for await (const records of client.transactions(account)) {
+        // Warn only once there is proof of more history than the cap allows.
+        if (pages === maxPages) {
+          warnings.push(
+            `${account}: stopped at the page cap (${maxPages}); older history is missing`,
+          );
+          break;
         }
-        if (seen.has(record.hash)) continue;
-        seen.add(record.hash);
-        if (oldestSeen === null || createdAt < oldestSeen) oldestSeen = createdAt;
-        if (newestSeen === null || createdAt > newestSeen) newestSeen = createdAt;
-        const verdict = judge(record, network, anchors);
-        // The fee account may belong to another facilitator than the account being walked.
-        const early =
-          verdict.kind !== "other" &&
-          Date.parse(createdAt) < cutoffFor(verdict.payment.facilitatorId);
-        keep(early ? { kind: "other", reason: "before_start" } : verdict);
+        pages++;
+        pagesFetched++;
+        let reachedCutoff = false;
+        for (const record of records) {
+          const createdAt = record.created_at;
+          if (Date.parse(createdAt) < cutoff) {
+            reachedCutoff = true;
+            continue;
+          }
+          if (seen.has(record.hash)) continue;
+          seen.add(record.hash);
+          if (oldestSeen === null || createdAt < oldestSeen) oldestSeen = createdAt;
+          if (newestSeen === null || createdAt > newestSeen) newestSeen = createdAt;
+          const verdict = judge(record, network, anchors);
+          // The fee account may belong to another facilitator than the account being walked.
+          const early =
+            verdict.kind !== "other" &&
+            Date.parse(createdAt) < cutoffFor(verdict.payment.facilitatorId);
+          keep(early ? { kind: "other", reason: "before_start" } : verdict);
+        }
+        if (reachedCutoff) break;
       }
-      if (reachedCutoff) break;
+    } catch (error) {
+      // Testnet resets wipe accounts. Say so in coverage rather than blocking every network.
+      const wiped =
+        network === "stellar:testnet" &&
+        pages === 0 &&
+        error instanceof HorizonError &&
+        error.status === 404;
+      if (!wiped) throw error;
+      warnings.push(`${account}: not found on testnet (wiped by a reset?); nothing indexed for it`);
     }
     log(
       `indexed ${seen.size - before.seen} new tx from ${account.slice(0, 5)}…, ` +
