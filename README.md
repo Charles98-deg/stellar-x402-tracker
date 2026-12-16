@@ -57,6 +57,13 @@ npm run verify -- <tx-hash> --network testnet
 
 Run lint, type checks and tests: `npm run check`
 
+### Testnet demo (a paid API and a buyer)
+
+Put `DEMO_BUYER_SECRET` (a testnet account holding testnet XLM and USDC) and `DEMO_PAYTO_PUBLIC` (the
+public key of a second account with a USDC trustline) in `.env`. Then run `npm run demo:seller` in one
+terminal and `npm run demo:pay -- --count 1` in another. The buyer signs only a payment of exactly
+0.01 testnet USDC to that seller, and records each hash in `demo/payments-made.md`.
+
 ### Environment variables (all optional for the tracker)
 
 | Name | Used for |
@@ -113,6 +120,7 @@ self-payments apart, and publishing a documented feed and a
 | `src/metrics`, `src/export` | totals, flags and the public feed |
 | `src/registry` | facilitator accounts and their evidence |
 | `web` | the dashboard |
+| `demo` | testnet paid API and buyer |
 | `test` | tests and saved Horizon responses |
 | `docs` | method, feed format, review log |
 

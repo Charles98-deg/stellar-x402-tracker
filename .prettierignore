@@ -5,3 +5,4 @@ data/
 dist/
 coverage/
 test/fixtures/
+demo/payments-made.md

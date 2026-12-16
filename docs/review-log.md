@@ -156,3 +156,10 @@ Gemini review skipped: `GOOGLE_API_KEY` is not set. Reviewed by a fresh Claude (
   indexes and serves.
 - Test time limit raised from 5 s to 30 s: file-writing tests timed out on a heavily loaded laptop.
   No test or assertion changed.
+
+## 2026-12-16 · P11 testnet seller and buyer (written, no payments made)
+
+- Gemini review skipped: `agy` weekly quota used up. No second review.
+- Changed: `demo/` seller, buyer and checks, following the Stellar x402 quickstart; express and the
+  `@x402` packages added as dev dependencies. Dry run: the seller answers 402 and its requirement
+  passes the buyer's check. No payment has been made or settled.

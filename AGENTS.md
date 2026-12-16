@@ -13,6 +13,7 @@ Node.js 22.12 or newer and npm. Run `npm ci`. No secrets are needed to index, bu
 | `npm run index -- --network all` | full index from each facilitator's start date | writes `data/stellar-<network>/*.json` |
 | `npm run verify -- <hash> [--network testnet]` | decode one transaction and compare with Horizon | `MATCH` |
 | `npm run build:site` | build the static site (needs indexed data) | `dist/index.html` |
+| `npm run demo:seller`, then `npm run demo:pay -- --count 1` | testnet paid API and buyer (needs `.env`) | prints a settlement transaction link |
 | `npm run registry:refresh` | compare the registry with public signer lists; edits nothing | a report per facilitator |
 
 ## Environment variables (names only)
